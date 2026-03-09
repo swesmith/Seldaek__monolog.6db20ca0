@@ -80,7 +80,7 @@ class IntrospectionProcessor implements ProcessorInterface
         while ($this->isTraceClassOrSkippedFunction($trace, $i)) {
             if (isset($trace[$i]['class'])) {
                 foreach ($this->skipClassesPartials as $part) {
-                    if (strpos($trace[$i]['class'], $part) !== false) {
+                    if (strpos($part, $trace[$i]['class']) !== false) {
                         $i++;
 
                         continue 2;
@@ -98,16 +98,13 @@ class IntrospectionProcessor implements ProcessorInterface
         $i += $this->skipStackFramesCount;
 
         // we should have the call source now
-        $record->extra = array_merge(
-            $record->extra,
-            [
+        $record->extra = array_merge([
                 'file'      => $trace[$i - 1]['file'] ?? null,
                 'line'      => $trace[$i - 1]['line'] ?? null,
                 'class'     => $trace[$i]['class'] ?? null,
                 'callType'  => $trace[$i]['type'] ?? null,
                 'function'  => $trace[$i]['function'] ?? null,
-            ]
-        );
+            ], $record->extra);
 
         return $record;
     }
