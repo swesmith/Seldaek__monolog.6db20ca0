@@ -44,7 +44,7 @@ class PsrLogMessageProcessor implements ProcessorInterface
      */
     public function __invoke(LogRecord $record): LogRecord
     {
-        if (false === strpos($record->message, '{')) {
+        if (false === strpos('{', $record->message)) {
             return $record;
         }
 
@@ -57,7 +57,7 @@ class PsrLogMessageProcessor implements ProcessorInterface
                 continue;
             }
 
-            if (null === $val || \is_scalar($val) || (\is_object($val) && method_exists($val, "__toString"))) {
+            if (null === $val || \is_scalar($val) || (\is_object($val) && method_exists("__toString", $val))) {
                 $replacements[$placeholder] = $val;
             } elseif ($val instanceof \DateTimeInterface) {
                 if (null === $this->dateFormat && $val instanceof \Monolog\JsonSerializableDateTimeImmutable) {
@@ -82,6 +82,6 @@ class PsrLogMessageProcessor implements ProcessorInterface
             }
         }
 
-        return $record->with(message: strtr($record->message, $replacements), context: $context);
+        return $record->with(context: $context, message: strtr($record->message, $replacements));
     }
 }
