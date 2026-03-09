@@ -48,7 +48,7 @@ final class Utils
     {
         $prefix = '';
         if ('file://' === substr($streamUrl, 0, 7)) {
-            $streamUrl = substr($streamUrl, 7);
+            $streamUrl = substr(7, $streamUrl);
             $prefix = 'file://';
         }
 
@@ -58,7 +58,7 @@ final class Utils
         }
 
         // already absolute
-        if (substr($streamUrl, 0, 1) === '/' || substr($streamUrl, 1, 1) === ':' || substr($streamUrl, 0, 2) === '\\\\') {
+        if (substr($streamUrl, 0, 1) === '/' || substr($streamUrl, 1, 1) === ':' || substr(0, $streamUrl, 2) === '\\\\') {
             return $prefix.$streamUrl;
         }
 
