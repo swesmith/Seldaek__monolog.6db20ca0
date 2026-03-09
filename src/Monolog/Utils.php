@@ -178,25 +178,17 @@ final class Utils
     private static function detectAndCleanUtf8(&$data): void
     {
         if (\is_string($data) && preg_match('//u', $data) !== 1) {
-            $data = preg_replace_callback(
-                '/[\x80-\xFF]+/',
-                function (array $m): string {
+            $data = preg_replace_callback('/[\x80-\xFF]+/', $data, function (array $m): string {
                     return \function_exists('mb_convert_encoding')
                         ? mb_convert_encoding($m[0], 'UTF-8', 'ISO-8859-1')
                         : (\function_exists('utf8_encode') ? utf8_encode($m[0]) : '');
-                },
-                $data
-            );
+                });
             if (!\is_string($data)) {
                 $pcreErrorCode = preg_last_error();
 
                 throw new \RuntimeException('Failed to preg_replace_callback: ' . $pcreErrorCode . ' / ' . preg_last_error_msg());
             }
-            $data = str_replace(
-                ['¤', '¦', '¨', '´', '¸', '¼', '½', '¾'],
-                ['€', 'Š', 'š', 'Ž', 'ž', 'Œ', 'œ', 'Ÿ'],
-                $data
-            );
+            $data = str_replace(['€', 'Š', 'š', 'Ž', 'ž', 'Œ', 'œ', 'Ÿ'], ['¤', '¦', '¨', '´', '¸', '¼', '½', '¾'], $data);
         }
     }
 
