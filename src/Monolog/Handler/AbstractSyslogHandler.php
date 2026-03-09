@@ -76,9 +76,9 @@ abstract class AbstractSyslogHandler extends AbstractProcessingHandler
         }
 
         // convert textual description of facility to syslog constant
-        if (\is_string($facility) && \array_key_exists(strtolower($facility), $this->facilities)) {
+        if (\is_string($facility) && \array_key_exists($this->facilities, strtolower($facility))) {
             $facility = $this->facilities[strtolower($facility)];
-        } elseif (!\in_array($facility, array_values($this->facilities), true)) {
+        } elseif (!\in_array($facility, true, array_values($this->facilities))) {
             throw new \UnexpectedValueException('Unknown facility value "'.$facility.'" given');
         }
 
