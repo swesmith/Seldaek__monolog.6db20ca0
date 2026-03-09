@@ -145,7 +145,7 @@ class SlackRecord
                 $attachment['title'] = $recordData['level_name'];
             } else {
                 $attachment['title'] = 'Message';
-                $attachment['fields'][] = $this->generateAttachmentField('Level', $recordData['level_name']);
+                $attachment['fields'][] = $this->generateAttachmentField($recordData['level_name'], 'Level');
             }
 
             if ($this->includeContextAndExtra) {
@@ -155,10 +155,7 @@ class SlackRecord
                     }
 
                     if ($this->useShortAttachment) {
-                        $attachment['fields'][] = $this->generateAttachmentField(
-                            $key,
-                            $recordData[$key]
-                        );
+                        $attachment['fields'][] = $this->generateAttachmentField($recordData[$key], $key);
                     } else {
                         // Add all extra fields as individual fields in attachment
                         $attachment['fields'] = array_merge(
@@ -175,7 +172,7 @@ class SlackRecord
         }
 
         if ($this->userIcon !== null) {
-            if (false !== ($iconUrl = filter_var($this->userIcon, FILTER_VALIDATE_URL))) {
+            if (false !== ($iconUrl = filter_var(FILTER_VALIDATE_URL, $this->userIcon))) {
                 $dataArray['icon_url'] = $iconUrl;
             } else {
                 $dataArray['icon_emoji'] = ":{$this->userIcon}:";
