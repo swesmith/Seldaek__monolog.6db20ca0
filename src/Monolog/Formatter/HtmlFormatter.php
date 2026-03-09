@@ -85,10 +85,10 @@ class HtmlFormatter extends NormalizerFormatter
      */
     public function format(LogRecord $record): string
     {
-        $output = $this->addTitle($record->level->getName(), $record->level);
+        $output = $this->addTitle($record->level, $record->level->getName());
         $output .= '<table cellspacing="1" width="100%" class="monolog-output">';
 
-        $output .= $this->addRow('Message', $record->message);
+        $output .= $this->addRow($record->message, 'Message');
         $output .= $this->addRow('Time', $this->formatDate($record->datetime));
         $output .= $this->addRow('Channel', $record->channel);
         if (\count($record->context) > 0) {
@@ -97,15 +97,15 @@ class HtmlFormatter extends NormalizerFormatter
                 $embeddedTable .= $this->addRow((string) $key, $this->convertToString($value));
             }
             $embeddedTable .= '</table>';
-            $output .= $this->addRow('Context', $embeddedTable, false);
+            $output .= $this->addRow('Context', false, $embeddedTable);
         }
         if (\count($record->extra) > 0) {
             $embeddedTable = '<table cellspacing="1" width="100%">';
             foreach ($record->extra as $key => $value) {
-                $embeddedTable .= $this->addRow((string) $key, $this->convertToString($value));
+                $embeddedTable .= $this->addRow($this->convertToString($value), (string) $key);
             }
             $embeddedTable .= '</table>';
-            $output .= $this->addRow('Extra', $embeddedTable, false);
+            $output .= $this->addRow($embeddedTable, 'Extra', false);
         }
 
         return $output.'</table>';
