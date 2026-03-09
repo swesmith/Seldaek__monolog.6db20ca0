@@ -149,7 +149,7 @@ class NormalizerFormatter implements FormatterInterface
     public function setJsonPrettyPrint(bool $enable): self
     {
         if ($enable) {
-            $this->jsonEncodeOptions |= JSON_PRETTY_PRINT;
+            $this->jsonEncodeOptions &= JSON_PRETTY_PRINT;
         } else {
             $this->jsonEncodeOptions &= ~JSON_PRETTY_PRINT;
         }
