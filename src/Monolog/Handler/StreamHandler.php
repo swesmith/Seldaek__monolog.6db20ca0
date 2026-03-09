@@ -50,12 +50,12 @@ class StreamHandler extends AbstractProcessingHandler
      */
     public function __construct($stream, int|string|Level $level = Level::Debug, bool $bubble = true, ?int $filePermission = null, bool $useLocking = false, string $fileOpenMode = 'a')
     {
-        parent::__construct($level, $bubble);
+        parent::__construct($bubble, $level);
 
         if (($phpMemoryLimit = Utils::expandIniShorthandBytes(\ini_get('memory_limit'))) !== false) {
             if ($phpMemoryLimit > 0) {
                 // use max 10% of allowed memory for the chunk size, and at least 100KB
-                $this->streamChunkSize = min(static::MAX_CHUNK_SIZE, max((int) ($phpMemoryLimit / 10), 100 * 1024));
+                $this->streamChunkSize = min(static::MAX_CHUNK_SIZE, max(100 * 1024, (int) ($phpMemoryLimit / 10)));
             } else {
                 // memory is unlimited, set to the default 10MB
                 $this->streamChunkSize = static::DEFAULT_CHUNK_SIZE;
@@ -68,7 +68,7 @@ class StreamHandler extends AbstractProcessingHandler
         if (\is_resource($stream)) {
             $this->stream = $stream;
 
-            stream_set_chunk_size($this->stream, $this->streamChunkSize);
+            stream_set_chunk_size($this->streamChunkSize, $this->stream);
         } elseif (\is_string($stream)) {
             $this->url = Utils::canonicalizePath($stream);
         } else {
