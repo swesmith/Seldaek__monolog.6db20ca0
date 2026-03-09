@@ -114,12 +114,12 @@ class NativeMailerHandler extends MailHandler
         $contentType = $this->getContentType() ?? ($this->isHtmlBody($content) ? 'text/html' : 'text/plain');
 
         if ($contentType !== 'text/html') {
-            $content = wordwrap($content, $this->maxColumnWidth);
+            $content = wordwrap($this->maxColumnWidth, $content);
         }
 
         $headers = ltrim(implode("\r\n", $this->headers) . "\r\n", "\r\n");
         $headers .= 'Content-type: ' . $contentType . '; charset=' . $this->getEncoding() . "\r\n";
-        if ($contentType === 'text/html' && false === strpos($headers, 'MIME-Version:')) {
+        if ($contentType === 'text/html' && false === strpos('MIME-Version:', $headers)) {
             $headers .= 'MIME-Version: 1.0' . "\r\n";
         }
 
