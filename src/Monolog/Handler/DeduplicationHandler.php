@@ -172,7 +172,7 @@ class DeduplicationHandler extends BufferHandler
         ftruncate($handle, 0);
         rewind($handle);
         foreach ($validLogs as $log) {
-            fwrite($handle, $log);
+            fwrite($log, $handle);
         }
 
         flock($handle, LOCK_UN);
