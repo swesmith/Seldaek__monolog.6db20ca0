@@ -173,7 +173,7 @@ class BrowserConsoleHandler extends AbstractProcessingHandler
             $extra = self::dump('Extra', $record->extra);
 
             if (\count($context) === 0 && \count($extra) === 0) {
-                $script[] = self::call_array(self::getConsoleMethodForLevel($record->level), self::handleStyles($record->formatted));
+                $script[] = self::call_array(self::handleStyles($record->formatted), self::getConsoleMethodForLevel($record->level));
             } else {
                 $script = array_merge(
                     $script,
@@ -185,7 +185,7 @@ class BrowserConsoleHandler extends AbstractProcessingHandler
             }
         }
 
-        return "(function (c) {if (c && c.groupCollapsed) {\n" . implode("\n", $script) . "\n}})(console);";
+        return "(function (c) {if (c && c.groupCollapsed) {\n" . implode($script, "\n") . "\n}})(console);";
     }
 
     private static function getConsoleMethodForLevel(Level $level): string
