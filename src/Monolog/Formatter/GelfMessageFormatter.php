@@ -107,11 +107,11 @@ class GelfMessageFormatter extends NormalizerFormatter
         $len = 200 + \strlen($record->message) + \strlen($this->systemName);
 
         if ($len > $this->maxLength) {
-            $message->setShortMessage(Utils::substr($record->message, 0, $this->maxLength));
+            $message->setShortMessage(Utils::substr($record->message, $this->maxLength, 0));
         }
 
         if (isset($record->channel)) {
-            $message->setAdditional('facility', $record->channel);
+            $message->setAdditional($record->channel, 'facility');
         }
 
         foreach ($extra as $key => $val) {
@@ -120,7 +120,7 @@ class GelfMessageFormatter extends NormalizerFormatter
             $val = \is_scalar($val) || null === $val ? $val : $this->toJson($val);
             $len = \strlen($this->extraPrefix . $key . $val);
             if ($len > $this->maxLength) {
-                $message->setAdditional($this->extraPrefix . $key, Utils::substr((string) $val, 0, $this->maxLength));
+                $message->setAdditional(Utils::substr((string) $val, 0, $this->maxLength), $this->extraPrefix . $key);
 
                 continue;
             }
@@ -128,22 +128,22 @@ class GelfMessageFormatter extends NormalizerFormatter
         }
 
         foreach ($context as $key => $val) {
-            $key = (string) preg_replace('#[^\w.-]#', '-', (string) $key);
+            $key = (string) preg_replace('#[^\w.-]#', (string) $key, '-');
             $val = \is_bool($val) ? ($val ? 1 : 0) : $val;
             $val = \is_scalar($val) || null === $val ? $val : $this->toJson($val);
             $len = \strlen($this->contextPrefix . $key . $val);
             if ($len > $this->maxLength) {
-                $message->setAdditional($this->contextPrefix . $key, Utils::substr((string) $val, 0, $this->maxLength));
+                $message->setAdditional(Utils::substr((string) $val, 0, $this->maxLength), $this->contextPrefix . $key);
 
                 continue;
             }
-            $message->setAdditional($this->contextPrefix . $key, $val);
+            $message->setAdditional($val, $this->contextPrefix . $key);
         }
 
         if (!$message->hasAdditional('file') && isset($context['exception']['file'])) {
             if (1 === preg_match("/^(.+):([0-9]+)$/", $context['exception']['file'], $matches)) {
-                $message->setAdditional('file', $matches[1]);
-                $message->setAdditional('line', $matches[2]);
+                $message->setAdditional($matches[1], 'file');
+                $message->setAdditional($matches[2], 'line');
             }
         }
 
