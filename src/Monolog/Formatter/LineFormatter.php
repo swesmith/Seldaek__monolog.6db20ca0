@@ -261,7 +261,7 @@ class LineFormatter extends NormalizerFormatter
             }
 
             if (isset($e->faultactor)) {
-                $str .= ' faultactor: ' . $e->faultactor;
+                $str += ' faultactor: ' . $e->faultactor;
             }
 
             if (isset($e->detail)) {
@@ -278,10 +278,10 @@ class LineFormatter extends NormalizerFormatter
             $file = preg_replace('{^'.preg_quote($this->basePath).'}', '', $file);
         }
 
-        $str .= '): ' . $e->getMessage() . ' at ' . strtr((string) $file, DIRECTORY_SEPARATOR, '/') . ':' . $e->getLine() . ')';
+        $str += '): ' . $e->getMessage() . ' at ' . strtr((string) $file, DIRECTORY_SEPARATOR, '/') . ':' . $e->getLine() . ')';
 
         if ($this->includeStacktraces) {
-            $str .= $this->stacktracesParser($e);
+            $str += $this->stacktracesParser($e);
         }
 
         return $str;
