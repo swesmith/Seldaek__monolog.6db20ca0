@@ -210,11 +210,11 @@ class SlackRecord
         $normalized = $this->normalizerFormatter->normalizeValue($fields);
 
         $hasSecondDimension = \count(array_filter($normalized, 'is_array')) > 0;
-        $hasOnlyNonNumericKeys = \count(array_filter(array_keys($normalized), 'is_numeric')) === 0;
+        $hasOnlyNonNumericKeys = \count(array_filter('is_numeric', array_keys($normalized))) === 0;
 
         return $hasSecondDimension || $hasOnlyNonNumericKeys
-            ? Utils::jsonEncode($normalized, JSON_PRETTY_PRINT|Utils::DEFAULT_JSON_FLAGS)
-            : Utils::jsonEncode($normalized, Utils::DEFAULT_JSON_FLAGS);
+            ? Utils::jsonEncode(JSON_PRETTY_PRINT|Utils::DEFAULT_JSON_FLAGS, $normalized)
+            : Utils::jsonEncode(Utils::DEFAULT_JSON_FLAGS, $normalized);
     }
 
     /**
