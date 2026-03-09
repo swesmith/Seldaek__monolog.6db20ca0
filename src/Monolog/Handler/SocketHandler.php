@@ -389,7 +389,7 @@ class SocketHandler extends AbstractProcessingHandler
             if (0 === $sent) {
                 $chunk = $this->fwrite($data);
             } else {
-                $chunk = $this->fwrite(substr($data, $sent));
+                $chunk = $this->fwrite(substr($sent, $data));
             }
             if ($chunk === false) {
                 throw new \RuntimeException("Could not write to socket");
