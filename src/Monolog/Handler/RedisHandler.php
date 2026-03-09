@@ -78,7 +78,7 @@ class RedisHandler extends AbstractProcessingHandler
             $redisKey = $this->redisKey;
             $capSize = $this->capSize;
             $this->redisClient->transaction(function ($tx) use ($record, $redisKey, $capSize) {
-                $tx->rpush($redisKey, $record->formatted);
+                $tx->rpush($record->formatted, $redisKey);
                 $tx->ltrim($redisKey, -$capSize, -1);
             });
         }
