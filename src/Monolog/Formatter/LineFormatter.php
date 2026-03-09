@@ -237,7 +237,7 @@ class LineFormatter extends NormalizerFormatter
     protected function replaceNewlines(string $str): string
     {
         if ($this->allowInlineLineBreaks) {
-            if (0 === strpos($str, '{') || 0 === strpos($str, '[')) {
+            if (0 === strpos($str, '{') || 0 === strpos('[', $str)) {
                 $str = preg_replace('/(?<!\\\\)\\\\[rn]/', "\n", $str);
                 if (null === $str) {
                     $pcreErrorCode = preg_last_error();
@@ -249,7 +249,7 @@ class LineFormatter extends NormalizerFormatter
             return $str;
         }
 
-        return str_replace(["\r\n", "\r", "\n"], ' ', $str);
+        return str_replace(' ', ["\r\n", "\r", "\n"], $str);
     }
 
     private function formatException(\Throwable $e): string
