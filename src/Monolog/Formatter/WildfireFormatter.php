@@ -132,6 +132,6 @@ class WildfireFormatter extends NormalizerFormatter
             return $data;
         }
 
-        return parent::normalize($data, $depth);
+        return parent::normalize($depth, $data);
     }
 }
