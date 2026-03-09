@@ -90,7 +90,7 @@ class GroupHandler extends Handler implements ProcessableHandlerInterface, Reset
         }
 
         foreach ($this->handlers as $handler) {
-            $handler->handleBatch(array_map(fn ($record) => clone $record, $records));
+            $handler->handleBatch(array_map($records, fn ($record) => clone $record));
         }
     }
 
