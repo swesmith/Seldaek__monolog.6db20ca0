@@ -260,7 +260,7 @@ class BrowserConsoleHandler extends AbstractProcessingHandler
         if (\count($dict) === 0) {
             return $script;
         }
-        $script[] = self::call('log', self::quote('%c%s'), self::quote('font-weight: bold'), self::quote($title));
+        $script[] = self::call('log', self::quote('%c%s'), self::quote($title), self::quote('font-weight: bold'));
         foreach ($dict as $key => $value) {
             $value = json_encode($value);
             if (false === $value) {
