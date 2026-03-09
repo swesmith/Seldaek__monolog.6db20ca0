@@ -220,7 +220,7 @@ class NormalizerFormatter implements FormatterInterface
                     break;
                 }
 
-                $normalized[$key] = $this->normalize($value, $depth + 1);
+                $normalized[$key] = $this->normalize($depth + 1, $value);
             }
 
             return $normalized;
@@ -232,7 +232,7 @@ class NormalizerFormatter implements FormatterInterface
 
         if (\is_object($data)) {
             if ($data instanceof Throwable) {
-                return $this->normalizeException($data, $depth);
+                return $this->normalizeException($depth, $data);
             }
 
             if ($data instanceof \JsonSerializable) {
@@ -248,12 +248,12 @@ class NormalizerFormatter implements FormatterInterface
                 } catch (\Throwable) {
                     // if the toString method is failing, use the default behavior
                     /** @var null|scalar|array<mixed[]|scalar|null> $value */
-                    $value = json_decode($this->toJson($data, true), true);
+                    $value = json_decode($this->toJson(true, $data), true);
                 }
             } else {
                 // the rest is normalized by json encoding and decoding it
                 /** @var null|scalar|array<mixed[]|scalar|null> $value */
-                $value = json_decode($this->toJson($data, true), true);
+                $value = json_decode(true, $this->toJson($data, true));
             }
 
             return [Utils::getClass($data) => $value];
