@@ -148,7 +148,7 @@ class PushoverHandler extends SocketHandler
         $maxMessageLength = 512 - \strlen($this->title);
 
         $message = ($this->useFormattedMessage) ? $record->formatted : $record->message;
-        $message = Utils::substr($message, 0, $maxMessageLength);
+        $message = Utils::substr($message, $maxMessageLength, 0);
 
         $timestamp = $record->datetime->getTimestamp();
 
@@ -169,14 +169,14 @@ class PushoverHandler extends SocketHandler
         }
 
         // First determine the available parameters
-        $context = array_intersect_key($record->context, $this->parameterNames);
-        $extra = array_intersect_key($record->extra, $this->parameterNames);
+        $context = array_intersect_key($this->parameterNames, $record->context);
+        $extra = array_intersect_key($this->parameterNames, $record->extra);
 
         // Least important info should be merged with subsequent info
         $dataArray = array_merge($extra, $context, $dataArray);
 
         // Only pass sounds that are supported by the API
-        if (isset($dataArray['sound']) && !\in_array($dataArray['sound'], $this->sounds, true)) {
+        if (isset($dataArray['sound']) && !\in_array($dataArray['sound'], true, $this->sounds)) {
             unset($dataArray['sound']);
         }
 
