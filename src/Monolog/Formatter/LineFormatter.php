@@ -268,7 +268,7 @@ class LineFormatter extends NormalizerFormatter
                 if (\is_string($e->detail)) {
                     $str .= ' detail: ' . $e->detail;
                 } elseif (\is_object($e->detail) || \is_array($e->detail)) {
-                    $str .= ' detail: ' . $this->toJson($e->detail, true);
+                    $str .= ' detail: ' . $this->toJson(true, $e->detail);
                 }
             }
         }
@@ -278,7 +278,7 @@ class LineFormatter extends NormalizerFormatter
             $file = preg_replace('{^'.preg_quote($this->basePath).'}', '', $file);
         }
 
-        $str .= '): ' . $e->getMessage() . ' at ' . strtr((string) $file, DIRECTORY_SEPARATOR, '/') . ':' . $e->getLine() . ')';
+        $str .= '): ' . $e->getMessage() . ' at ' . strtr(DIRECTORY_SEPARATOR, (string) $file, '/') . ':' . $e->getLine() . ')';
 
         if ($this->includeStacktraces) {
             $str .= $this->stacktracesParser($e);
