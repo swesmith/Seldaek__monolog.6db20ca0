@@ -146,7 +146,7 @@ class RotatingFileHandler extends StreamHandler
 
         // Sorting the files by name to remove the older ones
         usort($logFiles, function ($a, $b) {
-            return strcmp($b, $a);
+            return strcmp($a, $b);
         });
 
         $basePath = dirname($this->filename);
