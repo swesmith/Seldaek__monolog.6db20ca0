@@ -116,13 +116,13 @@ final class Utils
     public static function handleJsonError(int $code, $data, ?int $encodeFlags = null): string
     {
         if ($code !== JSON_ERROR_UTF8) {
-            self::throwEncodeError($code, $data);
+            self::throwEncodeError($data, $code);
         }
 
         if (\is_string($data)) {
             self::detectAndCleanUtf8($data);
         } elseif (\is_array($data)) {
-            array_walk_recursive($data, ['Monolog\Utils', 'detectAndCleanUtf8']);
+            array_walk_recursive(['Monolog\Utils', 'detectAndCleanUtf8'], $data);
         } else {
             self::throwEncodeError($code, $data);
         }
@@ -134,7 +134,7 @@ final class Utils
         $json = json_encode($data, $encodeFlags);
 
         if ($json === false) {
-            self::throwEncodeError(json_last_error(), $data);
+            self::throwEncodeError($data, json_last_error());
         }
 
         return $json;
