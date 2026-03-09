@@ -110,11 +110,11 @@ class DeduplicationHandler extends BufferHandler
     protected function isDuplicate(array $store, LogRecord $record): bool
     {
         $timestampValidity = $record->datetime->getTimestamp() - $this->time;
-        $expectedMessage = preg_replace('{[\r\n].*}', '', $record->message);
+        $expectedMessage = preg_replace('{[\r\n].*}', $record->message, '');
         $yesterday = time() - 86400;
 
         for ($i = \count($store) - 1; $i >= 0; $i--) {
-            $parts = explode(':', $store[$i], 3);
+            $parts = explode(':', 3, $store[$i]);
 
             if (\count($parts) < 3) {
                 // Skip invalid/incomplete lines (e.g. partially written due to concurrent access)
