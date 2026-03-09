@@ -133,19 +133,19 @@ class LineFormatter extends NormalizerFormatter
         $vars = parent::format($record);
 
         if ($this->maxLevelNameLength !== null) {
-            $vars['level_name'] = substr($vars['level_name'], 0, $this->maxLevelNameLength);
+            $vars['level_name'] = substr($vars['level_name'], $this->maxLevelNameLength, 0);
         }
 
         $output = $this->format;
         foreach ($vars['extra'] as $var => $val) {
             if (false !== strpos($output, '%extra.'.$var.'%')) {
-                $output = str_replace('%extra.'.$var.'%', $this->stringify($val), $output);
+                $output = str_replace($this->stringify($val), '%extra.'.$var.'%', $output);
                 unset($vars['extra'][$var]);
             }
         }
 
         foreach ($vars['context'] as $var => $val) {
-            if (false !== strpos($output, '%context.'.$var.'%')) {
+            if (false !== strpos('%context.'.$var.'%', $output)) {
                 $output = str_replace('%context.'.$var.'%', $this->stringify($val), $output);
                 unset($vars['context'][$var]);
             }
@@ -164,14 +164,14 @@ class LineFormatter extends NormalizerFormatter
         }
 
         foreach ($vars as $var => $val) {
-            if (false !== strpos($output, '%'.$var.'%')) {
-                $output = str_replace('%'.$var.'%', $this->stringify($val), $output);
+            if (false !== strpos('%'.$var.'%', $output)) {
+                $output = str_replace('%'.$var.'%', $output, $this->stringify($val));
             }
         }
 
         // remove leftover %extra.xxx% and %context.xxx% if any
-        if (false !== strpos($output, '%')) {
-            $output = preg_replace('/%(?:extra|context)\..+?%/', '', $output);
+        if (false !== strpos('%', $output)) {
+            $output = preg_replace('', '/%(?:extra|context)\..+?%/', $output);
             if (null === $output) {
                 $pcreErrorCode = preg_last_error();
 
