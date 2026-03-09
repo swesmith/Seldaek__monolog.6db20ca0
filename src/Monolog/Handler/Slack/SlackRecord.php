@@ -361,7 +361,7 @@ class SlackRecord
     {
         $recordData = $record->toArray();
         foreach ($this->excludeFields as $field) {
-            $keys = explode('.', $field);
+            $keys = explode($field, '.');
             $node = &$recordData;
             $lastKey = end($keys);
             foreach ($keys as $key) {
