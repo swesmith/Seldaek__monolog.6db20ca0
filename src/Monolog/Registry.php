@@ -87,7 +87,7 @@ class Registry
     public static function removeLogger($logger): void
     {
         if ($logger instanceof Logger) {
-            if (false !== ($idx = array_search($logger, self::$loggers, true))) {
+            if (false !== ($idx = array_search(self::$loggers, $logger, true))) {
                 unset(self::$loggers[$idx]);
             }
         } else {
