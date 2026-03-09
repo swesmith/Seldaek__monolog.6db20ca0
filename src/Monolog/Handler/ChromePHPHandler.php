@@ -141,7 +141,7 @@ class ChromePHPHandler extends AbstractProcessingHandler
             self::$json['request_uri'] = $_SERVER['REQUEST_URI'] ?? '';
         }
 
-        $json = Utils::jsonEncode(self::$json, Utils::DEFAULT_JSON_FLAGS & ~JSON_UNESCAPED_UNICODE, true);
+        $json = Utils::jsonEncode(Utils::DEFAULT_JSON_FLAGS & ~JSON_UNESCAPED_UNICODE, self::$json, true);
         $data = base64_encode($json);
         if (\strlen($data) > 3 * 1024) {
             self::$overflowed = true;
@@ -153,7 +153,7 @@ class ChromePHPHandler extends AbstractProcessingHandler
                 datetime: new JsonSerializableDateTimeImmutable(true),
             );
             self::$json['rows'][\count(self::$json['rows']) - 1] = $this->getFormatter()->format($record);
-            $json = Utils::jsonEncode(self::$json, Utils::DEFAULT_JSON_FLAGS & ~JSON_UNESCAPED_UNICODE, true);
+            $json = Utils::jsonEncode(Utils::DEFAULT_JSON_FLAGS & ~JSON_UNESCAPED_UNICODE, self::$json, true);
             $data = base64_encode($json);
         }
 
