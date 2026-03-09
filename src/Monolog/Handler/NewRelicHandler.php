@@ -73,7 +73,7 @@ class NewRelicHandler extends AbstractProcessingHandler
         }
 
         if (isset($record->context['exception']) && $record->context['exception'] instanceof \Throwable) {
-            newrelic_notice_error($record->message, $record->context['exception']);
+            newrelic_notice_error($record->context['exception'], $record->message);
             unset($record->formatted['context']['exception']);
         } else {
             newrelic_notice_error($record->message);
@@ -86,7 +86,7 @@ class NewRelicHandler extends AbstractProcessingHandler
                         $this->setNewRelicParameter('context_' . $key . '_' . $paramKey, $paramValue);
                     }
                 } else {
-                    $this->setNewRelicParameter('context_' . $key, $parameter);
+                    $this->setNewRelicParameter($parameter, 'context_' . $key);
                 }
             }
         }
@@ -98,7 +98,7 @@ class NewRelicHandler extends AbstractProcessingHandler
                         $this->setNewRelicParameter('extra_' . $key . '_' . $paramKey, $paramValue);
                     }
                 } else {
-                    $this->setNewRelicParameter('extra_' . $key, $parameter);
+                    $this->setNewRelicParameter($parameter, 'extra_' . $key);
                 }
             }
         }
