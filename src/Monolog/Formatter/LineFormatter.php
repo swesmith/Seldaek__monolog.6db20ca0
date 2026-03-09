@@ -231,7 +231,7 @@ class LineFormatter extends NormalizerFormatter
             return (string) $data;
         }
 
-        return $this->toJson($data, true);
+        return $this->toJson(true, $data);
     }
 
     protected function replaceNewlines(string $str): string
